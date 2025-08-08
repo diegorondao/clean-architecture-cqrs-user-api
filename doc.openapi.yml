@@ -1,0 +1,188 @@
+openapi: 3.0.0
+info:
+  title: AEC User API
+  description: API para gerenciamento de usuários
+  version: 1.0.0
+  contact:
+    name: API Support
+    email: support@example.com
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+
+servers:
+  - url: http://localhost:8080
+    description: Servidor de desenvolvimento
+
+tags:
+  - name: "Users"
+    description: "Operações relacionadas a usuários"
+
+paths:
+  /v1/users:
+    get:
+      tags:
+        - "Users"
+      summary: "Listar usuários"
+      description: "Retorna uma lista de usuários por empresa"
+      parameters:
+        - name: company
+          in: query
+          required: true
+          schema:
+            type: string
+          description: "ID da empresa"
+      responses:
+        '200':
+          description: "Lista de usuários retornada com sucesso"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Users"
+        '400':
+          description: "Parâmetros inválidos"
+        '500':
+          description: "Erro interno do servidor"
+    post:
+      tags:
+        - "Users"
+      summary: "Criar usuário"
+      description: "Cria um novo usuário"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Users"
+      responses:
+        '201':
+          description: "Usuário criado com sucesso"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Users"
+        '400':
+          description: "Dados inválidos"
+        '500':
+          description: "Erro interno do servidor"
+
+  /v1/users/{uuid}:
+    get:
+      tags:
+        - "Users"
+      summary: "Buscar usuário por UUID"
+      description: "Retorna um usuário específico pelo UUID"
+      parameters:
+        - name: uuid
+          in: path
+          required: true
+          schema:
+            type: string
+          description: "UUID do usuário"
+      responses:
+        '200':
+          description: "Usuário encontrado com sucesso"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Users"
+        '400':
+          description: "Parâmetros inválidos"
+        '404':
+          description: "Usuário não encontrado"
+        '500':
+          description: "Erro interno do servidor"
+    put:
+      tags:
+        - "Users"
+      summary: "Atualizar usuário"
+      description: "Atualiza um usuário existente"
+      parameters:
+        - name: uuid
+          in: path
+          required: true
+          schema:
+            type: string
+          description: "UUID do usuário"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Users"
+      responses:
+        '200':
+          description: "Usuário atualizado com sucesso"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Users"
+        '400':
+          description: "Dados inválidos"
+        '404':
+          description: "Usuário não encontrado"
+        '500':
+          description: "Erro interno do servidor"
+    delete:
+      tags:
+        - "Users"
+      summary: "Excluir usuário"
+      description: "Exclui um usuário existente"
+      parameters:
+        - name: uuid
+          in: path
+          required: true
+          schema:
+            type: string
+          description: "UUID do usuário"
+      responses:
+        '200':
+          description: "Usuário excluído com sucesso"
+        '400':
+          description: "Parâmetros inválidos"
+        '404':
+          description: "Usuário não encontrado"
+        '500':
+          description: "Erro interno do servidor"
+
+components:
+  schemas:
+    Users:
+      type: object
+      properties:
+        id:
+          type: string
+          example: "user#f5db27a9-20c0-4c6a-8d92-b2a09a1a90a1"
+        name:
+          type: string
+          example: "Users"
+        description:
+          type: string
+          example: "Descrição do usuário"
+        createdAt:
+          type: string
+          format: date-time
+          example: "2023-01-01T00:00:00Z"
+      required:
+        - id
+        - name
+        - description
+        - createdAt
+    UsersAttributes:
+      type: object
+      properties:
+        name:
+          type: string
+          example: "Nome do Usuário"
+        description:
+          type: string
+          example: "Descrição do usuário"
+      required:
+        - name
+        - description
+    Userslinks:
+      type: object
+      properties:
+        self:
+          type: string
+          example: "/users/user#f5db27a9-20c0-4c6a-8d92-b2a09a1a90a1"
