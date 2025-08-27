@@ -321,19 +321,3 @@ git push origin feature/nova-funcionalidade
 ## 📄 Licença
 
 Este projeto está licenciado sob a Licença MIT - veja o arquivo [LICENSE](LICENSE) para detalhes.
-
-## 👥 Contato
-
-- **Autor**: Diego Rondão
-- **LinkedIn**: [Diego Rondão](https://www.linkedin.com/in/diego-rondao/)
-- **GitHub**: [@diegorondao](https://github.com/diegorondao)
-
-## 🙏 Agradecimentos
-
-- Clean Architecture por Uncle Bob
-- CQRS por Greg Young
-- Comunidade .NET
----
-
-**Clean Architecture CQRS User API** - Implementação de referência com arquitetura limpa e padrões modernos 🚀
-
